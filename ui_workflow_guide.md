@@ -55,7 +55,7 @@ using the Snowsight web interface (no SQL required).
 2. Click **+ Resource Monitor**
 3. Create Production monitor:
    - Name: `PROD_DAILY_MONITOR`
-   - Credit Quota: `200`
+   - Credit Quota: `<your desired daily limit>`
    - Monitor Type: `Warehouse`
    - Schedule: `Daily`
    - Start: `Immediately`
@@ -68,7 +68,7 @@ using the Snowsight web interface (no SQL required).
 4. Click **+ Resource Monitor** again
 5. Create Research monitor:
    - Name: `RESEARCH_DAILY_MONITOR`
-   - Credit Quota: `200`
+   - Credit Quota: `<your desired daily limit>`
    - Monitor Type: `Warehouse`
    - Schedule: `Daily`
    - Start: `Immediately`
@@ -126,13 +126,13 @@ using the Snowsight web interface (no SQL required).
 
 ---
 
-## What Happens at 200 Credits
+## What Happens When the Limit is Reached
 
 | Threshold | Action | Effect |
 |-----------|--------|--------|
-| 75% (150 credits) | Notify | Email alert to account admins |
-| 90% (180 credits) | Notify | Second email alert |
-| 100% (200 credits) | **Suspend Immediately** | Warehouse stops, all running queries killed |
+| 75% of quota | Notify | Email alert to account admins |
+| 90% of quota | Notify | Second email alert |
+| 100% of quota | **Suspend Immediately** | Warehouse stops, all running queries killed |
 
 - The suspended warehouse resets at the start of the next day (UTC)
 - The OTHER group's warehouse is completely unaffected

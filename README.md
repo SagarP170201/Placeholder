@@ -4,13 +4,13 @@
 Research team consuming all daily credits, leaving none for production workloads.
 
 ## Solution
-Warehouse-level isolation with Resource Monitors enforcing a daily hard cap of 200 credits per group.
+Warehouse-level isolation with Resource Monitors enforcing a configurable daily credit cap per group.
 
 ## Architecture
 
 ```
-mmResearchDev role  →  PROD_WH       →  PROD_DAILY_MONITOR (200 credits/day)
-mmResearch role     →  RESEARCH_WH   →  RESEARCH_DAILY_MONITOR (200 credits/day)
+mmResearchDev role  →  PROD_WH       →  PROD_DAILY_MONITOR (<YOUR_DAILY_LIMIT> credits/day)
+mmResearch role     →  RESEARCH_WH   →  RESEARCH_DAILY_MONITOR (<YOUR_DAILY_LIMIT> credits/day)
 ```
 
 ## How It Works
@@ -33,7 +33,7 @@ Run `credit_isolation_setup.sql` in a Snowflake SQL Worksheet as ACCOUNTADMIN.
 ## Configuration
 | Parameter | Value | Adjustable |
 |-----------|-------|------------|
-| Daily credit quota | 200 | Change `CREDIT_QUOTA` in resource monitor |
+| Daily credit quota | `<YOUR_DAILY_LIMIT>` | Set `CREDIT_QUOTA` in resource monitor |
 | Warehouse size | MEDIUM | Change `WAREHOUSE_SIZE` per workload |
 | Auto-suspend | 300s (5 min) | Change `AUTO_SUSPEND` |
 | Notify thresholds | 75%, 90% | Modify triggers |

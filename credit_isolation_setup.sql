@@ -1,6 +1,6 @@
 -- ============================================
 -- Delta Exchange: Credit Isolation Setup
--- Enforces 200 credits/day per user group
+-- Enforces daily credit cap per user group
 -- using Resource Monitors + Warehouse Isolation
 -- ============================================
 -- Required role: ACCOUNTADMIN
@@ -34,9 +34,10 @@ CREATE WAREHOUSE IF NOT EXISTS RESEARCH_WH
     INITIALLY_SUSPENDED = TRUE
     COMMENT = 'Delta Exchange - Research team warehouse';
 
--- Step 3: Create Resource Monitors with daily 200-credit hard cap
+-- Step 3: Create Resource Monitors with daily credit hard cap
+-- >> Set CREDIT_QUOTA to your desired daily limit per group
 CREATE RESOURCE MONITOR PROD_DAILY_MONITOR
-    WITH CREDIT_QUOTA = 200
+    WITH CREDIT_QUOTA = <YOUR_DAILY_LIMIT>
     FREQUENCY = DAILY
     START_TIMESTAMP = IMMEDIATELY
     TRIGGERS
@@ -45,7 +46,7 @@ CREATE RESOURCE MONITOR PROD_DAILY_MONITOR
         ON 100 PERCENT DO SUSPEND_IMMEDIATE;
 
 CREATE RESOURCE MONITOR RESEARCH_DAILY_MONITOR
-    WITH CREDIT_QUOTA = 200
+    WITH CREDIT_QUOTA = <YOUR_DAILY_LIMIT>
     FREQUENCY = DAILY
     START_TIMESTAMP = IMMEDIATELY
     TRIGGERS
